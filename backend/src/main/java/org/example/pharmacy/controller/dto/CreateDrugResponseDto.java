@@ -1,5 +1,9 @@
 package org.example.pharmacy.controller.dto;
 
+import org.example.pharmacy.infrastructure.entity.Category;
+
+import java.util.List;
+
 public class CreateDrugResponseDto {
     private long id;
     private String ma;
@@ -7,44 +11,63 @@ public class CreateDrugResponseDto {
     private String brandName;
     private String manufacturer;
     private String activeIngredient;
-    private String ndc;
-    private String atcCode;
     private String drugForm;
     private String routeOfAdministration;
     private String prescriptionStatus;
+    private String description;
+    private Category category;
+    private String origin;
     private String controlledSubstanceStatus;
     private String contraindications;
     private String sideEffects;
     private String dosage;
-    private String batchNumber;
     private String expirationDate;
     private String storageConditions;
     private int availableCopies;
+    private String imagePath;
+    private List<String> benefits;
+    private List<String> ingredients;
+    private String strength;
+    private String quantity;
+    private boolean isNatural;
+    private boolean isPremium;
 
-    public CreateDrugResponseDto() {
-    }
-
-    public CreateDrugResponseDto(long id, String ma, Double Price, String brandName, String manufacturer, String activeIngredient, String ndc, String atcCode, String drugForm, String routeOfAdministration, String prescriptionStatus, String controlledSubstanceStatus, String contraindications, String sideEffects, String dosage, String batchNumber, String expirationDate, String storageConditions, int availableCopies) {
+    public CreateDrugResponseDto(long id, String ma, double price, String brandName, String manufacturer,
+                                 String activeIngredient, String drugForm, String routeOfAdministration,
+                                 String prescriptionStatus, String description, Category category, String origin,
+                                 String controlledSubstanceStatus, String contraindications, String sideEffects,
+                                 String dosage, String expirationDate, String storageConditions, int availableCopies,
+                                 String imagePath, List<String> benefits, List<String> ingredients,
+                                 String strength, String quantity, boolean isNatural, boolean isPremium) {
         this.id = id;
         this.ma = ma;
-        this.price = Price;
+        this.price = price;
         this.brandName = brandName;
         this.manufacturer = manufacturer;
         this.activeIngredient = activeIngredient;
-        this.ndc = ndc;
-        this.atcCode = atcCode;
         this.drugForm = drugForm;
         this.routeOfAdministration = routeOfAdministration;
         this.prescriptionStatus = prescriptionStatus;
+        this.description = description;
+        this.category = category;
+        this.origin = origin;
         this.controlledSubstanceStatus = controlledSubstanceStatus;
         this.contraindications = contraindications;
         this.sideEffects = sideEffects;
         this.dosage = dosage;
-        this.batchNumber = batchNumber;
         this.expirationDate = expirationDate;
         this.storageConditions = storageConditions;
         this.availableCopies = availableCopies;
+        this.imagePath = imagePath;
+        this.benefits = benefits;
+        this.ingredients = ingredients;
+        this.strength = strength;
+        this.quantity = quantity;
+        this.isNatural = isNatural;
+        this.isPremium = isPremium;
     }
+
+
 
     public long getId() {
         return id;
@@ -65,6 +88,7 @@ public class CreateDrugResponseDto {
     public double getPrice() {
         return price;
     }
+
     public void setPrice(double price) {
         this.price = price;
     }
@@ -93,22 +117,6 @@ public class CreateDrugResponseDto {
         this.activeIngredient = activeIngredient;
     }
 
-    public String getNdc() {
-        return ndc;
-    }
-
-    public void setNdc(String ndc) {
-        this.ndc = ndc;
-    }
-
-    public String getAtcCode() {
-        return atcCode;
-    }
-
-    public void setAtcCode(String atcCode) {
-        this.atcCode = atcCode;
-    }
-
     public String getDrugForm() {
         return drugForm;
     }
@@ -131,6 +139,30 @@ public class CreateDrugResponseDto {
 
     public void setPrescriptionStatus(String prescriptionStatus) {
         this.prescriptionStatus = prescriptionStatus;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public String getOrigin() {
+        return origin;
+    }
+
+    public void setOrigin(String origin) {
+        this.origin = origin;
     }
 
     public String getControlledSubstanceStatus() {
@@ -165,14 +197,6 @@ public class CreateDrugResponseDto {
         this.dosage = dosage;
     }
 
-    public String getBatchNumber() {
-        return batchNumber;
-    }
-
-    public void setBatchNumber(String batchNumber) {
-        this.batchNumber = batchNumber;
-    }
-
     public String getExpirationDate() {
         return expirationDate;
     }
@@ -195,5 +219,61 @@ public class CreateDrugResponseDto {
 
     public void setAvailableCopies(int availableCopies) {
         this.availableCopies = availableCopies;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
+
+    public List<String> getBenefits() {
+        return benefits;
+    }
+
+    public void setBenefits(List<String> benefits) {
+        this.benefits = benefits;
+    }
+
+    public List<String> getIngredients() {
+        return ingredients;
+    }
+
+    public void setIngredients(List<String> ingredients) {
+        this.ingredients = ingredients;
+    }
+
+    public String getStrength() {
+        return strength;
+    }
+
+    public void setStrength(String strength) {
+        this.strength = strength;
+    }
+
+    public String getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(String quantity) {
+        this.quantity = quantity;
+    }
+
+    public boolean isNatural() {
+        return isNatural;
+    }
+
+    public void setNatural(boolean natural) {
+        isNatural = natural;
+    }
+
+    public boolean isPremium() {
+        return isPremium;
+    }
+
+    public void setPremium(boolean premium) {
+        isPremium = premium;
     }
 }

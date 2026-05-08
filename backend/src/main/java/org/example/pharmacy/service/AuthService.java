@@ -21,14 +21,14 @@ public class AuthService {
     }
 
     public LoginResponseDto login(LoginRequestDto loginRequestDto) {
-        var user = userRepository.findByUsername(loginRequestDto.getUsername()).orElseThrow(() -> new RuntimeException("User not found"));
+        var user = userRepository.findByUsername(loginRequestDto.getUsername()).orElseThrow(() -> new IllegalArgumentException("User with this email does not exist"));
 
         var doPasswordMatch = passwordEncoder.matches(loginRequestDto.getPassword(), user.getPassword());
 
         if(!doPasswordMatch) {
-            throw new RuntimeException("Unauthorized");
+            throw new IllegalArgumentException("Unauthorized, incorrect password");
         }
 
-        return new LoginResponseDto(jwtService.createToken(user));
+        return new LoginResponseDto(jwtService.createToken(user), user.getRole());
     }
 }

@@ -1,65 +1,121 @@
 .input-component-wrapper {
-  margin-bottom: 20px;
   width: 100%;
 }
 
-.input-component-wrapper label {
+.input-label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: 400;
+  font-size: 0.9rem;
 }
 
 .input-group-reusable {
   position: relative;
   display: flex;
   align-items: center;
+  border-radius: var(--border-radius-input);
+  background-color: var(--input-background);
+  transition: all 0.3s ease;
+}
+
+.input-group-reusable:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
 .input-group-reusable input {
   width: 100%;
   padding: 16px 20px;
-  background-color: var(--input-background, #2c2c2c);
-  color: var(--input-text-color, #e8e8e8);
-  border: 1px solid var(--input-border-color, #3a3a3a);
-  border-radius: var(--border-radius-input, 8px);
+  background-color: transparent;
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--border-radius-input);
   box-sizing: border-box;
-  font-size: 1em;
-  font-weight: 400;
+  font-size: 0.95rem;
+  font-weight: 300;
   transition:
-    border-color 0.2s ease-in-out,
-    box-shadow 0.2s ease-in-out;
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1; /* Keep input on a lower z-index */
 }
 
 .input-group-reusable input.input-with-icon {
-  padding-left: 55px; /* padding for icon */
+  padding-left: 55px;
+}
+
+.input-group-reusable input.input-with-right-icon {
+  padding-right: 55px; /* Ensures text doesn't go under the icon */
 }
 
 .input-group-reusable input::placeholder {
-  color: var(--text-secondary, #b0b0b0);
+  color: var(--text-secondary);
   font-weight: 300;
-  opacity: 0.8;
+  font-family: var(--font-family-body);
+  opacity: 0.6;
+  font-style: italic;
 }
 
 .input-group-reusable input:focus {
   outline: none;
-  border-color: var(--accent-color, #c5b358);
-  box-shadow: 0 0 0 3px rgba(197, 179, 88, 0.25);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px var(--accent-light);
+}
+
+/* --- FIX IS HERE --- */
+.input-icon-container {
+  position: absolute;
+  top: 50%; /* Center vertically */
+  transform: translateY(-50%); /* Precise vertical centering */
+  height: 40px; /* Give a fixed height */
+  width: 40px; /* Give a fixed width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2; /* Keep it on top of the input to be clickable */
+  cursor: pointer;
+}
+
+.input-icon-container.left {
+  left: 10px; /* Adjust positioning */
+}
+
+.input-icon-container.right {
+  right: 10px;
 }
 
 .input-icon-reusable {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-secondary, #b0b0b0);
-  font-size: 1.05em;
-  z-index: 1;
-  pointer-events: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
-/* variant styling */
-.input-group-reusable.dark input {
-  background-color: #1a1a1a;
-  border-color: #2a2a2a;
+.input-icon-container:hover .input-icon-reusable {
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.input-group-reusable input:focus ~ .input-icon-container .input-icon-reusable {
+  color: var(--accent-color);
+}
+
+/* Other styles remain the same */
+.input-highlight {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+  z-index: 3; /* Must be on top of input and icon */
+}
+
+.input-group-reusable input:focus ~ .input-highlight {
+  width: 100%;
 }

@@ -10,6 +10,5 @@ import java.util.Optional;
 @Repository
 public interface IUserRepository extends JpaRepository<UserEntity, Long> {
 
-    @Query("SELECT u FROM UserEntity u WHERE u.username = ?1")
     Optional<UserEntity> findByUsername(String username);
 }

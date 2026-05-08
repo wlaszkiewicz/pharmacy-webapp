@@ -2,6 +2,8 @@ package org.example.pharmacy.infrastructure.entity;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "drugs", schema = "pharmacy")
 public class DrugEntity {
@@ -31,14 +33,6 @@ public class DrugEntity {
     private String activeIngredient;
 
     @Basic
-    @Column(name = "ndc")
-    private String ndc; // National Drug Code (NDC)
-
-    @Basic
-    @Column(name = "atcCode")
-    private String atcCode; // Anatomical Therapeutic Chemical (ATC) code
-
-    @Basic
     @Column(name = "drugForm")
     private String drugForm; // e.g. tablet, capsule, syrup, etc.
 
@@ -49,6 +43,26 @@ public class DrugEntity {
     @Basic
     @Column(name = "prescriptionStatus")
     private String prescriptionStatus; // e.g. OTC, Rx-only
+
+    @Basic
+    @Column(name = "description")
+    private String description; // e.g. "Used to treat bacterial infections"
+
+    @Basic
+    @Column(name = "category")
+    private Category category;
+
+    @Basic
+    @Column(name = "benefits")
+    private List<String> benefits; // e.g. "Immune support", "Energy boost", "Antioxidant protection"
+
+    @Basic
+    @Column(name = "ingredients")
+    private List<String> ingredients; // e.g. "Vitamin C", "Zinc", "Echinacea
+
+    @Basic
+    @Column(name = "origin")
+    private String origin; // e.g. "USA", "Germany", etc.
 
     @Basic
     @Column(name = "controlledSubstanceStatus")
@@ -67,10 +81,6 @@ public class DrugEntity {
     private String dosage; // e.g. 500 mg, 1 tablet, etc.
 
     @Basic
-    @Column(name = "batchNumber")
-    private String batchNumber; // e.g. 12345
-
-    @Basic
     @Column(name = "expirationDate")
     private String expirationDate; // e.g. 2023-12-31
 
@@ -82,6 +92,28 @@ public class DrugEntity {
     @Column(name = "availableCopies")
     private int availableCopies;
 
+    @Basic
+    @Column(name = "imagePath")
+    private String imagePath;
+
+    @Basic
+    @Column(name = "strength")
+    private String strength; // e.g. "500 mg", "250 mg"
+
+    @Basic
+    @Column(name = "quantity")
+    private String quantity; //e.g., "30 tablets
+
+    @Basic
+    @Column(name = "isNatural")
+    private boolean isNatural; // e.g. true for natural drugs, false for synthetic drugs
+
+    @Basic
+    @Column(name = "isPremium")
+    private boolean isPremium; // e.g. true for premium drugs, false for regular drugs
+
+    public DrugEntity() {
+    }
 
     public long getId() {
         return id;
@@ -102,6 +134,7 @@ public class DrugEntity {
     public double getPrice() {
         return price;
     }
+
     public void setPrice(double price) {
         this.price = price;
     }
@@ -130,22 +163,6 @@ public class DrugEntity {
         this.activeIngredient = activeIngredient;
     }
 
-    public String getNdc() {
-        return ndc;
-    }
-
-    public void setNdc(String ndc) {
-        this.ndc = ndc;
-    }
-
-    public String getAtcCode() {
-        return atcCode;
-    }
-
-    public void setAtcCode(String atcCode) {
-        this.atcCode = atcCode;
-    }
-
     public String getDrugForm() {
         return drugForm;
     }
@@ -168,6 +185,46 @@ public class DrugEntity {
 
     public void setPrescriptionStatus(String prescriptionStatus) {
         this.prescriptionStatus = prescriptionStatus;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public List<String> getBenefits() {
+        return benefits;
+    }
+
+    public void setBenefits(List<String> benefits) {
+        this.benefits = benefits;
+    }
+
+    public List<String> getIngredients() {
+        return ingredients;
+    }
+
+    public void setIngredients(List<String> ingredients) {
+        this.ingredients = ingredients;
+    }
+
+    public String getOrigin() {
+        return origin;
+    }
+
+    public void setOrigin(String origin) {
+        this.origin = origin;
     }
 
     public String getControlledSubstanceStatus() {
@@ -202,18 +259,6 @@ public class DrugEntity {
         this.dosage = dosage;
     }
 
-    public String getBatchNumber() {
-        return batchNumber;
-    }
-
-    public int getAvailableCopies() {
-        return availableCopies;
-    }
-
-    public void setBatchNumber(String batchNumber) {
-        this.batchNumber = batchNumber;
-    }
-
     public String getExpirationDate() {
         return expirationDate;
     }
@@ -230,7 +275,51 @@ public class DrugEntity {
         this.storageConditions = storageConditions;
     }
 
+    public int getAvailableCopies() {
+        return availableCopies;
+    }
+
     public void setAvailableCopies(int availableCopies) {
         this.availableCopies = availableCopies;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
+
+    public String getStrength() {
+        return strength;
+    }
+
+    public void setStrength(String strength) {
+        this.strength = strength;
+    }
+
+    public String getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(String quantity) {
+        this.quantity = quantity;
+    }
+
+    public boolean isNatural() {
+        return isNatural;
+    }
+
+    public void setNatural(boolean natural) {
+        isNatural = natural;
+    }
+
+    public boolean isPremium() {
+        return isPremium;
+    }
+
+    public void setPremium(boolean premium) {
+        isPremium = premium;
     }
 }

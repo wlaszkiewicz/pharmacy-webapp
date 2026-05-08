@@ -1,15 +1,19 @@
 package org.example.pharmacy.controller.dto;
 
 import jakarta.validation.constraints.*;
+import org.example.pharmacy.infrastructure.entity.Category;
+
+import java.util.List;
 
 public class CreateDrugDto {
+
     @NotBlank(message = "MA cannot be blank")
     @Pattern(regexp = "[A-Z]{2}\\d{6}", message = "MA number must be in format AA123456")
     private String ma;
 
-    @Max(value = 10000, message = "Price cannot exceed 10000")
-    @Digits(integer = 5, fraction = 2, message = "Price must be a valid number with up to 2 decimal places")
     @DecimalMin(value = "0.01", message = "Price must be at least 0.01")
+    @DecimalMax(value = "10000.00", message = "Price cannot exceed 10000")
+    @Digits(integer = 5, fraction = 2, message = "Price must be a valid number with up to 2 decimal places")
     private double price;
 
     @NotBlank(message = "Brand name cannot be blank")
@@ -24,14 +28,6 @@ public class CreateDrugDto {
     @Size(max = 100, message = "Active ingredient cannot exceed 100 characters")
     private String activeIngredient;
 
-    @NotBlank(message = "NDC cannot be blank")
-    @Pattern(regexp = "\\d{4}-\\d{4}-\\d{2}", message = "NDC must be in format 1234-5678-90")
-    private String ndc;
-
-    @NotBlank(message = "ATC code cannot be blank")
-    @Pattern(regexp = "[A-Z]{1}\\d{2}[A-Z]{2}\\d{2}", message = "ATC code must follow the format A00AA00")
-    private String atcCode;
-
     @NotBlank(message = "Drug form cannot be blank")
     @Size(max = 30, message = "Drug form cannot exceed 30 characters")
     private String drugForm;
@@ -44,57 +40,85 @@ public class CreateDrugDto {
     @Pattern(regexp = "OTC|Rx-only", message = "Prescription status must be either 'OTC' or 'Rx-only'")
     private String prescriptionStatus;
 
-    @NotBlank(message = "Controlled substance status cannot be blank")
-    @Pattern(regexp = "C-[IV]{1,3}", message = "Controlled substance status must follow the format C-I, C-II, etc.")
+    @NotBlank(message = "Description cannot be blank")
+    @Size(max = 255, message = "Description cannot exceed 255 characters")
+    private String description;
+
+    @NotNull(message = "Category cannot be null")
+    private Category category;
+
+    private List<@Size(max = 100) String> benefits;
+
+    private List<@Size(max = 100) String> ingredients;
+
+    @Size(max = 100)
+    private String origin;
+
+    @Size(max = 20)
     private String controlledSubstanceStatus;
 
-    @Size(max = 100, message = "Contraindications cannot exceed 100 characters")
+    @Size(max = 100)
     private String contraindications = "There's no known contraindications";
 
-    @Size(max = 100, message = "Side effects cannot exceed 100 characters")
+    @Size(max = 100)
     private String sideEffects = "There's no known side effects";
 
     @NotBlank(message = "Dosage cannot be blank")
-    @Size(max = 50, message = "Dosage cannot exceed 50 characters")
+    @Size(max = 50)
     private String dosage;
-
-    @NotBlank(message = "Batch number cannot be blank")
-    @Size(max = 20, message = "Batch number cannot exceed 20 characters")
-    private String batchNumber;
 
     @NotBlank(message = "Expiration date cannot be blank")
     @Pattern(regexp = "\\d{4}-\\d{2}-\\d{2}", message = "Expiration date must follow the format yyyy-MM-dd")
-//    @Future(message = "The expiration date has passed, you cannot add this drug")
     private String expirationDate;
 
-    @Size(max = 100, message = "Storage conditions cannot exceed 100 characters")
+    @Size(max = 100)
     private String storageConditions = "There's no specific storage conditions";
 
-    @Min(value = 1, message = "Available copies must be a positive integer")
+    @Min(value = 1, message = "Available copies must be at least 1")
     private int availableCopies;
 
-    public CreateDrugDto() {
-    }
+    @NotBlank(message = "Image path cannot be blank")
+    private String imagePath;
 
-    public CreateDrugDto(String ma, String brandName, Double price, String manufacturer, String activeIngredient, String ndc, String atcCode, String drugForm, String routeOfAdministration, String prescriptionStatus, String controlledSubstanceStatus, String contraindications, String sideEffects, String dosage, String batchNumber, String expirationDate, String storageConditions, int availableCopies) {
+    @Size(max = 50)
+    private String strength;
+
+    @Size(max = 50)
+    private String quantity;
+
+    private boolean isNatural;
+
+    private boolean isPremium;
+
+    public CreateDrugDto(String ma, double price, String brandName, String manufacturer, String activeIngredient, String drugForm, String routeOfAdministration, String prescriptionStatus, String description, Category category, List<@Size(max = 100) String> benefits, List<@Size(max = 100) String> ingredients, String origin, String controlledSubstanceStatus, String contraindications, String sideEffects, String dosage, String expirationDate, String storageConditions, int availableCopies, String imagePath, String strength, String quantity, boolean isNatural, boolean isPremium) {
         this.ma = ma;
         this.price = price;
         this.brandName = brandName;
         this.manufacturer = manufacturer;
         this.activeIngredient = activeIngredient;
-        this.ndc = ndc;
-        this.atcCode = atcCode;
         this.drugForm = drugForm;
         this.routeOfAdministration = routeOfAdministration;
         this.prescriptionStatus = prescriptionStatus;
+        this.description = description;
+        this.category = category;
+        this.benefits = benefits;
+        this.ingredients = ingredients;
+        this.origin = origin;
         this.controlledSubstanceStatus = controlledSubstanceStatus;
         this.contraindications = contraindications;
         this.sideEffects = sideEffects;
         this.dosage = dosage;
-        this.batchNumber = batchNumber;
         this.expirationDate = expirationDate;
         this.storageConditions = storageConditions;
         this.availableCopies = availableCopies;
+        this.imagePath = imagePath;
+        this.strength = strength;
+        this.quantity = quantity;
+        this.isNatural = isNatural;
+        this.isPremium = isPremium;
+    }
+
+    public CreateDrugDto() {
     }
 
     public String getMa() {
@@ -137,22 +161,6 @@ public class CreateDrugDto {
         this.activeIngredient = activeIngredient;
     }
 
-    public String getNdc() {
-        return ndc;
-    }
-
-    public void setNdc(String ndc) {
-        this.ndc = ndc;
-    }
-
-    public String getAtcCode() {
-        return atcCode;
-    }
-
-    public void setAtcCode(String atcCode) {
-        this.atcCode = atcCode;
-    }
-
     public String getDrugForm() {
         return drugForm;
     }
@@ -175,6 +183,46 @@ public class CreateDrugDto {
 
     public void setPrescriptionStatus(String prescriptionStatus) {
         this.prescriptionStatus = prescriptionStatus;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public List<String> getBenefits() {
+        return benefits;
+    }
+
+    public void setBenefits(List<String> benefits) {
+        this.benefits = benefits;
+    }
+
+    public List<String> getIngredients() {
+        return ingredients;
+    }
+
+    public void setIngredients(List<String> ingredients) {
+        this.ingredients = ingredients;
+    }
+
+    public String getOrigin() {
+        return origin;
+    }
+
+    public void setOrigin(String origin) {
+        this.origin = origin;
     }
 
     public String getControlledSubstanceStatus() {
@@ -209,14 +257,6 @@ public class CreateDrugDto {
         this.dosage = dosage;
     }
 
-    public String getBatchNumber() {
-        return batchNumber;
-    }
-
-    public void setBatchNumber(String batchNumber) {
-        this.batchNumber = batchNumber;
-    }
-
     public String getExpirationDate() {
         return expirationDate;
     }
@@ -239,5 +279,45 @@ public class CreateDrugDto {
 
     public void setAvailableCopies(int availableCopies) {
         this.availableCopies = availableCopies;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
+
+    public String getStrength() {
+        return strength;
+    }
+
+    public void setStrength(String strength) {
+        this.strength = strength;
+    }
+
+    public String getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(String quantity) {
+        this.quantity = quantity;
+    }
+
+    public boolean isNatural() {
+        return isNatural;
+    }
+
+    public void setNatural(boolean natural) {
+        isNatural = natural;
+    }
+
+    public boolean isPremium() {
+        return isPremium;
+    }
+
+    public void setPremium(boolean premium) {
+        isPremium = premium;
     }
 }

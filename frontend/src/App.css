@@ -1,30 +1,54 @@
 :root {
   --primary-background: #121212;
-  --secondary-background: #1e1e1e;
-  --form-background: #252525;
-
-  --text-primary: #e8e8e8;
-  --text-secondary: #b0b0b0;
-  --text-headings: #ffffff;
-
-  --accent-color: #c5b358;
-  --accent-hover: #dcd089;
-
-  --input-border-color: #3a3a3a;
-  --input-focus-border-color: var(--accent-color);
-  --input-background: #2c2c2c;
-  --input-text-color: var(--text-primary);
-
+  --form-background: #1a1a1a;
+  --text-primary: rgba(255, 255, 255, 0.9);
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --text-headings: rgba(255, 255, 255, 0.9);
+  --accent-color: #d4af37;
+  --accent-hover: #c9a227;
+  --accent-light: rgba(212, 175, 55, 0.1);
   --error-color: #ff6b6b;
   --error-background: rgba(255, 107, 107, 0.1);
-
+  --input-background: rgba(255, 255, 255, 0.05);
+  --input-border-color: rgba(255, 255, 255, 0.1);
+  --border-radius-input: 4px;
+  --transition-speed: 0.3s;
   --font-family-headings: "Playfair Display", serif;
-  --font-family-body: "Montserrat", sans-serif;
+  --font-family-body: "Roboto", sans-serif;
 
-  --border-radius-main: 10px;
-  --border-radius-input: 8px;
-  --shadow-subtle: 0 6px 18px rgba(0, 0, 0, 0.25);
-  --shadow-strong: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --gold-primary: #c4a747;
+  --gold-secondary: #e5d9b6;
+  --primary-bg: #1a1a1a;
+  --card-bg: rgba(30, 30, 30, 0.8);
+  --text-primary: rgba(255, 255, 255, 0.95);
+
+  --form-background: #1a1a1a;
+
+  --input-focus-border-color: var(--accent-color);
+
+  --input-text-color: var(--text-primary);
+
+  --error-color: #e74c3c;
+  --error-background: rgba(231, 76, 60, 0.1);
+
+  --font-family-headings: "Cormorant Garamond", serif;
+  --font-family-body: "Lato", sans-serif;
+
+  --border-radius-main: 12px;
+  --border-radius-input: 6px;
+  --shadow-subtle: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-strong: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  --transition-speed: 0.3s;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
 }
 
 body {

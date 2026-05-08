@@ -1,65 +1,74 @@
-import React, { useState } from "react";
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import LoginScreen from "./pages/Login/LoginScreen";
-import RegisterScreen from "./pages/Register/RegisterScreen";
+import RegisterScreen from "./pages/Login/RegisterScreen";
 import HomeScreen from "./pages/Home/Home";
+import AdminScreen from "./pages/Admin/AdminScreen";
 import "./App.css";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import "./fonts.css";
 
-type ScreenView = "login" | "register" | "home";
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+};
+
+const AdminRoute = ({ children }: { children: React.ReactNode }) => {
+  const { isAuthenticated, isAdmin } = useAuth();
+
+  if (!isAuthenticated || !isAdmin()) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+};
 
 function App() {
-  const [currentScreen, setCurrentScreen] = useState<ScreenView>("login");
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <div className="App">
+          <Routes>
+            {/* public routes */}
+            <Route path="/login" element={<LoginScreen />} />
+            <Route path="/register" element={<RegisterScreen />} />
 
-  const handleLoginSuccess = () => {
-    setCurrentScreen("home");
-  };
+            {/* protected route */}
+            <Route
+              path="/home"
+              element={
+                <ProtectedRoute>
+                  <HomeScreen />
+                </ProtectedRoute>
+              }
+            />
 
-  const handleRegisterSuccess = () => {
-    alert("Registration successful! Please log in.");
-    setCurrentScreen("login");
-  };
+            {/* admin route */}
+            <Route
+              path="/admin-dashboard"
+              element={
+                <AdminRoute>
+                  <AdminScreen />
+                </AdminRoute>
+              }
+            />
 
-  const navigateToRegister = () => {
-    setCurrentScreen("register");
-  };
-
-  const navigateToLogin = () => {
-    setCurrentScreen("login");
-  };
-
-  const handleLogout = () => {
-    setCurrentScreen("login");
-  };
-
-  const renderScreen = () => {
-    switch (currentScreen) {
-      case "login":
-        return (
-          <LoginScreen
-            onLoginSuccess={handleLoginSuccess}
-            onNavigateToRegister={navigateToRegister}
-          />
-        );
-      case "register":
-        return (
-          <RegisterScreen
-            onRegisterSuccess={handleRegisterSuccess}
-            onNavigateToLogin={navigateToLogin}
-          />
-        );
-      case "home":
-        return <HomeScreen onLogout={handleLogout} />;
-      default:
-        console.warn("Unknown screen state:", currentScreen);
-        return (
-          <LoginScreen
-            onLoginSuccess={handleLoginSuccess}
-            onNavigateToRegister={navigateToRegister}
-          />
-        );
-    }
-  };
-
-  return <div className="App">{renderScreen()}</div>;
+            {/* Any other path redirects to /login */}
+            <Route path="*" element={<Navigate to="/login" />} />
+          </Routes>
+        </div>
+      </AuthProvider>
+    </BrowserRouter>
+  );
 }
 
 export default App;
