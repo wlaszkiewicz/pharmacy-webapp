@@ -158,7 +158,7 @@ const DrugGrid: React.FC<DrugGridProps> = ({
                 </div>
               </motion.div>
 
-              {/* Expanded Details - Now positioned to the right */}
+              {/* Expanded Details*/}
               <AnimatePresence>
                 {expandedDrugId === drug.id && (
                   <motion.div

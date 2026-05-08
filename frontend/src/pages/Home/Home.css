@@ -541,6 +541,14 @@ body {
   border-radius: 50%;
   font-size: 0.9rem;
   backdrop-filter: blur(5px);
+  position: relative;
+}
+
+.premium-badge > *,
+.natural-badge > * {
+  display: inline-block;
+  transform: translateX(-5px);
+  transition: transform 0.2s ease;
 }
 
 .premium-badge {
