@@ -47,8 +47,6 @@ elixir/
     └── screenshots/
 ```
 
----
-
 ## Running Locally
 
 **Backend:**
@@ -66,7 +64,6 @@ npm start
 ```
 Runs on `http://localhost:3000`.
 
----
 
 ## Screenshots
 
