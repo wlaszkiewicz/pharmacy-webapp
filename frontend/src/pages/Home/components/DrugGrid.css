@@ -235,7 +235,6 @@
   color: var(--color-error);
 }
 
-/* Merged from two duplicate .drug-footer rules; second rule's values win for conflicts */
 .drug-footer {
   display: flex;
   justify-content: space-between;
@@ -245,7 +244,6 @@
   border-top: 1px solid var(--accent-light);
 }
 
-/* Merged from two duplicate .price-container rules */
 .price-container {
   display: flex;
   flex-direction: column;
@@ -476,7 +474,6 @@
   font-size: 1rem;
 }
 
-/* Merged both @768px blocks; 1fr wins as the later rule in the original */
 @media (max-width: 768px) {
   .formulation-grid {
     grid-template-columns: 1fr;

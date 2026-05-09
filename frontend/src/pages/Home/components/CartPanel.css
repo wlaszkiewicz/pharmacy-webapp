@@ -67,7 +67,6 @@
   margin-bottom: 2rem;
 }
 
-/* Merged from two duplicate .regimen-item rules; grid display wins as the later rule */
 .regimen-item {
   display: grid;
   grid-template-columns: 100px 1fr auto;
@@ -119,7 +118,7 @@
   margin-bottom: 0.5rem;
 }
 
-/* Merged from two duplicate .item-header h4 rules */
+
 .item-header h4 {
   font-size: 1.1rem;
   margin-bottom: 0.2rem;
@@ -127,7 +126,7 @@
   color: var(--text-primary);
 }
 
-/* Merged from three duplicate .item-category rules; last font-size wins (0.75rem) */
+
 .item-category {
   color: var(--gold-primary);
   font-size: 0.75rem;
