@@ -5,7 +5,7 @@ import { GiGoldBar } from "react-icons/gi";
 import { FaMinus, FaPlus, FaFilePrescription, FaTimes } from "react-icons/fa";
 import Button from "../../../components/Button/Button";
 import { Drug } from "../../../types/Drug";
-import "../Home.css";
+import "./CartPanel.css";
 
 interface CartPanelProps {
   cart: { drug: Drug; quantity: number }[];

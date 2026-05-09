@@ -9,7 +9,7 @@ import { userProfileSchema } from "../../../validation/userProfileSchema";
 import Button from "../../../components/Button/Button";
 import Input from "../../../components/Input/Input";
 import { User } from "../../../types/User";
-import "../Home.css";
+import "./ProfilePanel.css";
 
 interface ProfilePanelProps {
   user: User;

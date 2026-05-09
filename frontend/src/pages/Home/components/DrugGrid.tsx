@@ -5,6 +5,7 @@ import { FaRegHeart, FaHeart, FaLeaf } from "react-icons/fa";
 import { MdScience } from "react-icons/md";
 import Button from "../../../components/Button/Button";
 import { Drug } from "../../../types/Drug";
+import "./DrugGrid.css";
 
 interface DrugGridProps {
   drugs: Drug[];

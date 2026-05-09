@@ -5,6 +5,7 @@ import { FaHeart, FaLeaf } from "react-icons/fa";
 import Button from "../../../components/Button/Button";
 import { Drug } from "../../../types/Drug";
 import { BsCart3 } from "react-icons/bs";
+import "./FavoritesScreen.css";
 
 interface FavoritesScreenProps {
   drugs: Drug[];

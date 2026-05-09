@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { BsClockHistory } from "react-icons/bs";
 import { Drug } from "../../../types/Drug";
-import "../Home.css";
+import "./ProfilePanel.css";
 
 interface ViewHistoryProps {
   viewHistory: { drug: Drug; viewedAt: Date }[];

@@ -1,0 +1,160 @@
+.welcome-portal {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.welcome-header {
+  margin-bottom: 3rem;
+}
+
+.welcome-header h2 {
+  font-family: var(--font-family-headings);
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: var(--text-headings);
+  margin-bottom: 1rem;
+  letter-spacing: 1.5px;
+  position: relative;
+  display: inline-block;
+}
+
+.welcome-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: var(--accent-color);
+}
+
+.welcome-message {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 700px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.welcome-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.welcome-card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid var(--white-tint-1);
+  backdrop-filter: blur(5px);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-color: var(--gold-tint-2);
+}
+
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold-primary), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.welcome-card:hover::before {
+  opacity: 1;
+}
+
+.card-icon {
+  color: var(--gold-primary);
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.welcome-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.welcome-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.card-link {
+  color: var(--gold-primary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition);
+}
+
+.welcome-card:hover .card-link {
+  transform: translateX(5px);
+}
+
+.welcome-features {
+  margin-top: 4rem;
+}
+
+.welcome-features h4 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.feature-item {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-sm);
+  padding: 1.5rem;
+  border: 1px solid var(--white-tint-1);
+  backdrop-filter: blur(5px);
+}
+
+.feature-icon {
+  color: var(--gold-primary);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-item h5 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.feature-item p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+@media (max-width: 576px) {
+  .welcome-cards {
+    grid-template-columns: 1fr;
+  }
+}
