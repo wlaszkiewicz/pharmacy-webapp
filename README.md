@@ -1,10 +1,18 @@
+<div align="center">
 
-# ELIXIR Apothecary
+# ELIXIR Apothecary ⋆˙⟡
 
 *Exclusive access to premium wellness.*
 
-A full-stack luxury pharmacy platform, built with Spring Boot and React/TypeScript.
+A full-stack luxury pharmacy platform, **styled as a high-end wellness apothecary** that is, upon closer inspection, a scam. Developed as a final project for the Network Technologies course at Wrocław University of Science and Technology.
 
+[![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)](https://jwt.io/)
+
+</div>
 
 ## Features
 
@@ -35,16 +43,27 @@ A full-stack luxury pharmacy platform, built with Spring Boot and React/TypeScri
 | Frontend | React, TypeScript |
 | Animations | Framer Motion |
 
----
 
 ## Project Structure
 
 ```
 elixir/
-├── backend/          # Spring Boot REST API
-├── frontend/         # React/TypeScript client
+├── backend/
+│   └── src/main/java/org/example/pharmacy/
+│       ├── controller/      # REST controllers + DTOs + JWT filter
+│       ├── service/         # Business logic layer
+│       ├── infrastructure/
+│       │   ├── entity/      # JPA entities
+│       │   └── repository/  # Spring Data repositories
+│       └── exceptions/      # Global exception handling
+├── frontend/
+│   └── src/
+│       ├── components/      # Reusable UI components
+│       ├── pages/           # Screen-level components
+│       ├── services/        # API service layer
+│       └── types/           # TypeScript type definitions
 └── docs/
-    └── screenshots/
+└── screenshots/
 ```
 
 ## Running Locally
@@ -67,24 +86,18 @@ Runs on `http://localhost:3000`.
 
 ## Screenshots
 
-<div align="center">
-
 | Login | Home |
 |:-----:|:----:|
 | ![Login](docs/screenshots/main_login.png) | ![Home](docs/screenshots/main.png) |
- 
+
 | Catalog | Cart |
 |:-------:|:----:|
 | ![Drugs](docs/screenshots/drugs.png) | ![Cart](docs/screenshots/cart.png) |
 
 <div align="center">
   <img src="docs/screenshots/winking_eye.gif" width="300" alt="Animated password eye toggle" />
-  <p><em>Password visibility toggle, the eye blinks ;)</em></p>
+  <p><em>Password visibility toggle — the eye blinks ;)</em></p>
 </div>
-
-</div>
-
----
 
 ## Known Limitations
 
